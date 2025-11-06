@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- saved from url=(0027)file:///C:/js/p1/index.html -->
+<html lang="fa"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+     
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لیست کارها</title>
+
+    <style>
+      body{
+        background-color: rgb(211, 180, 240);
+      }
+       todo-form {
+        margin-bottom: 42px;}
+        todo-input {
+          padding: 8px;
+          width: 250px;
+          font-size: 16px;
+        }
+        button{
+          padding: 8px 12px;
+          font-size:10px;
+          cursor: pointer;
+          
+        }
+        todo-list {
+          list-style-type:none;
+          padding: 0;
+          max-width: 350px;
+        }
+        todo-list li {
+          background-color: #d88dd2;
+          margin-bottom:10px;
+          padding: 10px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          border-radius: 4px;
+        }
+        .delete-btn {
+          background-color: #990424a4;
+          border: none;
+          color:whitesmoke;
+          padding :1px 1px;
+          border-radius: 1px;
+          cursor: pointer;
+          font-size:4;
+        }
+        .done {
+          text-decoration: line-through;
+          color: gray;
+          font-size: 11;
+
+        }
+
+      
+    </style>
+  </head>
+      <body>
+      
+      <form id="todo-form">
+        <input type="text" id="todo-input" placeholder="Enter New Work😉">
+        <button type="submit">add</button>
+        <ul id="todo-list"></ul>
+      
+      </form>
+      <script>
+        const form = document.getElementById('todo-form');
+      const input = document.getElementById('todo-input');
+      const list = document.getElementById('todo-list');
+
+      let tasks = [];
+
+      function saveTasks() {
+        localStorage.setItem('tasks', JSON.stringify(tasks));
+      }
+
+      function loadTasks() {
+        const saved = localStorage.getItem('tasks');
+        if (saved) {
+          tasks = JSON.parse(saved);
+          tasks.forEach(task => addTaskToDOM(task));
+        }
+      }
+
+      function addTaskToDOM(task) {
+        const li = document.createElement('li');
+        li.textContent = task.text;
+
+        if (task.done) {
+          li.classList.add('done');
+        }
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = 'delete';
+        deleteBtn.className = 'delete-btn';
+
+        li.appendChild(deleteBtn);
+        list.appendChild(li);
+
+        deleteBtn.addEventListener('click', function () {
+          list.removeChild(li);
+          tasks = tasks.filter(t => t.text !== task.text);
+          saveTasks();
+        });
+
+        li.addEventListener('click', function (event) {
+          if (event.target !== deleteBtn) {
+            li.classList.toggle('done');
+            task.done = !task.done;
+            saveTasks();
+          }
+        });
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const taskText = input.value.trim();
+
+        if (taskText !== '') {
+          const newTask = {
+            text: taskText,
+            done: false
+          };
+
+          tasks.push(newTask);
+          saveTasks();
+          addTaskToDOM(newTask);
+          input.value = '';
+        }
+      });
+
+      loadTasks();
+    </script>
+  
+
+        
+      
+
+    
+
+
+
+
+</body></html>
